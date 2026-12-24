@@ -1,0 +1,97 @@
+==================================================
+NOTES: C++ FUNDAMENTALS (FOR STUDYING)
+==================================================
+
+1. INPUT / OUTPUT (<iostream>)
+- std::cout << x;            -> prints text or a variable
+- std::cin >> x;             -> reads a value (stops at whitespace)
+- std::getline(cin, text);   -> reads a full line including spaces
+- std::endl;                 -> prints newline and flushes buffer
+
+2. STRINGS (<string>)
+- s.length() / s.size()      -> number of characters
+- s.empty()                  -> true if empty
+- s.substr(start, len)       -> extracts a substring
+- s.find("ab")               -> index of "ab" (or std::string::npos)
+- s.append("xy") / s += "xy" -> appends text
+- s.erase(pos, len)          -> removes characters
+- s.replace(pos, len, str)   -> replaces part of string
+- std::to_string(num)        -> converts number to string
+- std::stoi(str) / stoll()   -> converts string to int / long long
+- std::stod(str)             -> converts string to double
+
+3. CHARACTERS (<cctype>)
+- std::isalpha(c)            -> checks if letter
+- std::isdigit(c)            -> checks if digit
+- std::isspace(c)            -> checks if whitespace
+- std::tolower(c)            -> converts to lowercase
+- std::toupper(c)            -> converts to uppercase
+
+4. DYNAMIC ARRAYS (<vector>)
+- v.push_back(x)             -> adds element at end
+- v.pop_back()               -> removes last element
+- v.front() / v.back()       -> first / last element
+- v.size() / v.empty()       -> size / whether empty
+- v.clear()                  -> removes all elements
+- v.insert(it, x)            -> inserts at iterator position
+- v.erase(it)                -> erases at iterator position
+- v.resize(n)                -> changes size to n
+
+5. OTHER CONTAINERS (<array>, <map>, <unordered_map>, <set>, <stack>, <queue>)
+- std::array<int, 3> a;      -> fixed-size array (a.size())
+- m[key] = val;              -> map/unordered_map insert or update
+- m.find(key) / m.count(key) -> lookup key
+- m.erase(key)               -> removes key
+- s.insert(x) / s.erase(x)   -> set operations (unique sorted)
+- st.push(x) / st.pop() / st.top()     -> LIFO stack
+- q.push(x) / q.pop() / q.front()      -> FIFO queue
+
+6. ALGORITHMS (<algorithm>, <numeric>)
+- std::sort(begin, end)                -> sorts ascending
+- std::sort(begin, end, comp)          -> sorts with custom comparator
+- std::reverse(begin, end)             -> reverses range
+- std::min(a, b) / std::max(a, b)      -> smaller / larger value
+- std::clamp(x, low, high)             -> clamps x to [low, high]
+- std::find(begin, end, x)             -> finds iterator to x
+- std::count(begin, end, x)            -> counts occurrences of x
+- std::binary_search(begin, end, x)    -> checks existence (sorted range)
+- std::remove(begin, end, x)           -> shifts x to end (pair with erase)
+- std::accumulate(begin, end, init)    -> sum/fold (<numeric>)
+
+7. MATH (<cmath>, <cstdlib>)
+- std::abs(x)                -> absolute value
+- std::sqrt(x) / std::cbrt(x)-> square / cube root
+- std::pow(a, b)             -> a raised to power b
+- std::floor(x) / ceil(x)    -> round down / up
+- std::round(x)              -> nearest integer
+- std::rand() / std::srand(s)-> pseudo-random numbers (legacy)
+
+8. FILES (<fstream>)
+- std::ifstream in("a.txt"); -> open file for reading
+- std::ofstream out("b.txt");-> open file for writing (overwrites)
+- std::ofstream app("b.txt", std::ios::app); -> append mode
+- in.is_open()               -> checks if file opened
+- while (std::getline(in, line)) -> reads file line by line
+
+9. POINTERS, REFERENCES & MEMORY (<memory>)
+- int& ref = x;              -> reference (alias, cannot be null)
+- int* ptr = &x;             -> pointer (*ptr dereferences)
+- nullptr                    -> null pointer literal
+- std::make_unique<T>(args)  -> unique ownership smart pointer
+- std::make_shared<T>(args)  -> shared ownership smart pointer
+
+10. CONTROL FLOW & FUNCTIONS
+- if / else if / else / switch
+- for (int i = 0; i < n; ++i)
+- for (const auto& item : container) -> range-based loop
+- return_type fn(params) { ... }     -> function definition
+- auto add = [](int a, int b) { return a + b; }; -> lambda
+
+11. STRUCTS, CLASSES & ERRORS (<stdexcept>)
+- struct Point { int x; int y; };
+- class Box { public: ... private: ... };
+- try { throw std::runtime_error("msg"); } catch (const std::exception& e) {}
+
+STUDY TIP:
+- Group by task (I/O, strings, containers, files).
+- Write a 10-line program for each section instead of memorizing signatures.
